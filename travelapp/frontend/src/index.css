@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+.active{
+    color: orange;
+}
+select{
+    outline: 0;
+}
+input{
+    outline:0px;
+}
+.css-1bug3cd-MuiButtonBase-root-MuiPaginationItem-root.Mui-selected{
+    background-color: orange !important;
+}
