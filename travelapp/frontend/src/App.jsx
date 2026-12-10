@@ -19,7 +19,7 @@ import Refund from './pages/Refund'
 import PrivacyAndPolicy from './pages/PrivacyAndPolicy'
 import Forgot from './pages/Forgot'
 import ResetPassword from './pages/ResetPassword'
-import PaymentStatus from './pages/paymentStatus'
+import PaymentStatus from './pages/paymentStatus.jsx'
 
 function App() {
 
