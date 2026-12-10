@@ -11,9 +11,15 @@ app.use("/uploads", express.static("uploads"));
 
 //start api
 app.get("/" , (req,res) =>{
-    res.send("Tour And Travel Api Is Running");
-    
+    res.send("Tour And Travel Api Is Running");  
 })
+
+app.use(cors({
+  origin: [
+    "https://tour-and-travel-frontend.onrender.com", "https://tour-and-travel-admin.onrender.com"
+    ],
+  credentials: true
+}));
 
 //route
 app.use("/api/package", require("./routes/packageRoutes"));
