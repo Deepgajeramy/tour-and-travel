@@ -1,1 +1,3 @@
-export const API = "https://tour-and-travel-admin.onrender.com";
+const API = axios.create({
+  baseURL: "https://tour-and-travel-admin.onrender.com",
+});
