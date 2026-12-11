@@ -64,7 +64,7 @@ function DataContext({ children }) {
 
   const adminLogin = async (email, password) => {
     try {
-      const res = await axios.post("http://localhost:5000/api/user/login",
+      const res = await axios.post(`${API}/api/user/login`,
         {
           email,
           password,

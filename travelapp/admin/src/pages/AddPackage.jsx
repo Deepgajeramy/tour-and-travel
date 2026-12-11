@@ -65,7 +65,7 @@ function AddPackage() {
 
       navigate("/packagelist");
     } catch (error) {
-      console.log(error.response?.data);
+      console.log(error.response?.data?.message);
 
       enqueueSnackbar(
         error.response?.data?.error ||
