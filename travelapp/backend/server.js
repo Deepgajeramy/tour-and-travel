@@ -16,7 +16,7 @@ app.get("/" , (req,res) =>{
 
 app.use(cors({
   origin: [
-    "https://tour-and-travel-frontend.onrender.com", "https://tour-and-travel-admin.onrender.com"
+        "https://tour-and-travel-frontend.onrender.com","https://tour-and-travel-admin.onrender.com"
     ],
   credentials: true
 }));
