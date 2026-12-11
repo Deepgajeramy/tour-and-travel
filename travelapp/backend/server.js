@@ -6,7 +6,7 @@ const { createAdminIfNotExists } = require('./controllers/userController');
 
 const app = express();
 app.use(express.json());
-app.use(cors());
+// app.use(cors());
 app.use("/uploads", express.static("uploads"));
 
 //start api
