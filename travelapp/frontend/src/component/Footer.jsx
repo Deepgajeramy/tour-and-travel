@@ -37,8 +37,8 @@ function Footer() {
           <div>
             <p className='text-xl md:text-2xl font-bold'>Have A Questions?</p>
             <span className='flex items-start gap-2 mt-2'><IoLocation className='mt-1 text-xl text-amber-500 shrink-0' /><p className='break-words'>Vidhyapidh street, Sola, Ahmedabad, INDIA</p></span>
-            <span className='flex items-center gap-2 mt-2'><FaPhoneAlt className='text-amber-500 text-xl shrink-0' /> <p>+91 1234567890</p></span>
-            <span className='flex items-center gap-2 mt-2'><MdEmail className='text-amber-500 text-xl shrink-0' /><p className='break-all'>abc@gmail.com</p></span>
+            <span className='flex items-center gap-2 mt-2'><FaPhoneAlt className='text-amber-500 text-xl shrink-0' /> <p>+91 8347554791</p></span>
+            <span className='flex items-center gap-2 mt-2'><MdEmail className='text-amber-500 text-xl shrink-0' /><p className='break-all'>deepgajera448@gmail.com</p></span>
           </div>
         </div>
       </div>
