@@ -2,9 +2,7 @@ import React, { useEffect } from 'react'
 import { useAuth } from '../utils/AuthContext'
 import { useState } from 'react';
 import axios from 'axios';
-import { API } from '../utils/api'
-import { FaCheckCircle } from "react-icons/fa";
-import { FaCalendar, FaCalendarAlt } from 'react-icons/fa';
+import { API } from '../utils/api';
 import { LuCompass } from "react-icons/lu";
 import { useSnackbar } from 'notistack';
 

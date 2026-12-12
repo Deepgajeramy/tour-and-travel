@@ -5,7 +5,7 @@ import natural from '../assets/images/natural.avif'
 import river from '../assets/images/river.jpg'
 import axios from 'axios'
 import { API } from '../utils/api'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import NoListings from './NoListings'
 import { PiTreePalmDuotone } from "react-icons/pi";
 import { GrLocation } from "react-icons/gr";

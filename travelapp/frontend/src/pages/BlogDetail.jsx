@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import river from '../assets/images/river.jpg'
 import axios from 'axios';
 import { API } from '../utils/api';
 import { useParams } from 'react-router-dom';
-import { TbBuildings, TbClock } from "react-icons/tb";
+import { TbClock } from "react-icons/tb";
 import { Link } from 'react-router-dom'
 import { HiMiniCalendarDateRange } from "react-icons/hi2";
-import { BiCalendar, BiUser } from 'react-icons/bi';
+import { BiUser } from 'react-icons/bi';
 
 function BlogDetail() {
     const navigate = useParams();

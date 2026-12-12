@@ -8,7 +8,6 @@ import { BiSolidShow } from "react-icons/bi";
 import { useSnackbar } from 'notistack';
 import { MdOutlineEmail, MdOutlinePerson } from 'react-icons/md'
 import { RiLockPasswordLine } from 'react-icons/ri'
-import { BiArrowBack } from 'react-icons/bi'
 
 function Register() {
     const { enqueueSnackbar } = useSnackbar();

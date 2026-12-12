@@ -6,8 +6,6 @@ import { TbArrowBigRight, TbBuildings } from "react-icons/tb";
 import { LuTreePalm } from "react-icons/lu";
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../utils/AuthContext';
-import { FaBed } from 'react-icons/fa';
-import { FaCarRear } from 'react-icons/fa6';
 import { RiGroupFill } from "react-icons/ri";
 import { IoToday } from "react-icons/io5";
 import { useSnackbar } from 'notistack';

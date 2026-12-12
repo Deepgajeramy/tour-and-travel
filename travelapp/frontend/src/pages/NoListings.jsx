@@ -1,6 +1,5 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import natural from '../assets/images/natural.avif'
 import result from '../assets/images/result.png'
 
 export default function NoListings({

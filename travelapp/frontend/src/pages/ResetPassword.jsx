@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import natural from '../assets/images/natural.avif'
-import { BiArrowBack, BiSolidHide, BiSolidShow } from 'react-icons/bi'
-import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai'
+import { BiSolidHide, BiSolidShow } from 'react-icons/bi'
 import { useNavigate, useParams } from 'react-router-dom'
 import axios from 'axios'
 import { API } from '../utils/api'

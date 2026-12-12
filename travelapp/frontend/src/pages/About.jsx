@@ -2,7 +2,6 @@ import React from 'react'
 import natural from '../assets/images/natural.avif'
 import { box } from '../pages/API/Api'
 import swing from '../assets/images/swing.webp'
-import river from '../assets/images/river.jpg'
 import { Link } from 'react-router-dom'
 import Quote from './Quote'
 

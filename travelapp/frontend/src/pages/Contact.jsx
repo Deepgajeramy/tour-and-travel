@@ -1,9 +1,7 @@
 import React, { useState } from 'react'
 import natural from '../assets/images/natural.avif'
 import { contact } from './API/Api'
-import river from '../assets/images/river.jpg'
 import axios from 'axios'
-import { Link } from 'react-router-dom'
 import { API } from '../utils/api'
 import { useSnackbar } from 'notistack';
 import Quote from './Quote'
