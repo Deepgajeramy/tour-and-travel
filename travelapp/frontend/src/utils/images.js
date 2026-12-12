@@ -6,6 +6,7 @@ import Philippines from '../assets/images/Philippines.webp'
 import canada from '../assets/images/canada.png'
 import australia from '../assets/images/australia.webp'
 import river from '../assets/images/river.jpg'
+import swing from '../assets/images/swing.webp'
 
 const images = {
     activities,
@@ -16,6 +17,7 @@ const images = {
     canada,
     australia,
     river,
+    swing
 }
 
 export default images;
