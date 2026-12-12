@@ -3,11 +3,19 @@ require("dotenv").config();
 const cors = require("cors");
 const connectDB = require('./config/db');
 const { createAdminIfNotExists } = require('./controllers/userController');
+const fs = require("fs");
+const path = require("path");
 
 const app = express();
 app.use(express.json());
 // app.use(cors());
 app.use("/uploads", express.static("uploads"));
+
+
+const uploadDir = path.join(__dirname, "uploads");
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
 
 //start api
 app.get("/" , (req,res) =>{
