@@ -140,37 +140,63 @@ exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const user = await User.findOne({ email });
-    if (!user) {
-      return res.status(404).json({ message: "User Not Found" });
+    // Check required fields
+    if (!email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Email and password are required",
+      });
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    // Find user
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    // Compare password
+    const isMatch = await bcrypt.compare(
+      password,
+      user.password
+    );
+
     if (!isMatch) {
-      return res.status(400).json({ message: "Password is Incorrect" });
+      return res.status(401).json({
+        success: false,
+        message: "Invalid email or password",
+      });
     }
 
     const token = createToken(user);
 
-    res.status(200).json({
-      message: "Login Successfully",
+    return res.status(200).json({
+      success: true,
+      message: "Login successful",
       data: {
         token,
         user: {
-          id: user._id,
+          _id: user._id,
           name: user.name,
           email: user.email,
           role: user.role,
         },
       },
     });
-  } catch (err) {
-    res.status(500).json({
-      message: "Login Failed",
-      error: err.message,
+
+  } catch (error) {
+    console.error("LOGIN ERROR:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Login failed",
     });
   }
 };
+
 
 // admin seed  ( psostmen thi create thase )
 // exports.adminSeed = async (req, res) => {

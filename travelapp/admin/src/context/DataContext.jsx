@@ -61,16 +61,16 @@ function DataContext({ children }) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const adminLogin = async (email, password) => {
+  
+const adminLogin = async (email, password) => {
   try {
-    const res = await API.post(`${API}/api/user/login`, {
-      email,
-      password,
-    });
+    const res = await axios.post(
+      `${API}/api/user/login`,
+      { email, password }
+    );
 
     const { token, user } = res.data.data;
 
-    // Check admin role
     if (user.role !== "admin") {
       return {
         success: false,
@@ -78,13 +78,14 @@ function DataContext({ children }) {
       };
     }
 
-    // Save in state
     setToken(token);
     setUser(user);
 
-    // Save in localStorage
     localStorage.setItem("adminToken", token);
-    localStorage.setItem("adminUser", JSON.stringify(user));
+    localStorage.setItem(
+      "adminUser",
+      JSON.stringify(user)
+    );
 
     return {
       success: true,
@@ -92,14 +93,16 @@ function DataContext({ children }) {
     };
 
   } catch (error) {
-    console.log(error.response?.data?.message);
+    console.log("ADMIN LOGIN ERROR:", error.response?.data || error);
+
     return {
       success: false,
       message:
-      error.response?.data?.message  
+        error.response?.data?.message || "Admin Login Failed",
     };
   }
 };
+
 
   const logoutUser = () => {
     setToken(null);

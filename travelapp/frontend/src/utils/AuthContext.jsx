@@ -27,6 +27,7 @@ export const AuthProvider = ({ children }) => {
     const login = async (email, password) => {
         try {
             const res = await API.post(`${API}/api/user/login`, { email, password });
+
             const { token, user } = res.data.data;
             
             if (user?.role !== "user") {
@@ -45,11 +46,9 @@ export const AuthProvider = ({ children }) => {
 
         } catch (error) {
             return {
-                success: false,
-                
+                success: false,                
                 message: error.response?.data?.message || "Login Failed"
             }
-            console.log(error.response?.data?.message);
             
         }
     }
