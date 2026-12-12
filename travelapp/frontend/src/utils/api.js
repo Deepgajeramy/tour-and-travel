@@ -1,5 +1,1 @@
-import axios from 'axios'
-
-export const API = axios.create({
-  baseURL: "https://tour-and-travel-frontend.onrender.com"
-});
+export const API = "https://tour-and-travel-backend-s3w9.onrender.com";

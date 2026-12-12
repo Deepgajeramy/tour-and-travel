@@ -62,45 +62,44 @@ function DataContext({ children }) {
   }, []);
 
   const adminLogin = async (email, password) => {
-    try {
-      const res = await axios.post(`${API}/api/user/login`,
-        {
-          email,
-          password,
-        }
-      );
+  try {
+    const res = await API.post(`${API}/api/user/login`, {
+      email,
+      password,
+    });
 
-      const { token, user } = res.data.data;
+    const { token, user } = res.data.data;
 
-      // Check admin role
-      if (user.role !== "admin") {
-        return {
-          success: false,
-          message: "Only admin can login here",
-        };
-      }
-
-      // Save in state
-      setToken(token);
-      setUser(user);
-
-      // Save in localStorage
-      localStorage.setItem("adminToken", token);
-      localStorage.setItem("adminUser", JSON.stringify(user));
-
-      return {
-        success: true,
-        user,
-      };
-
-    } catch (error) {
+    // Check admin role
+    if (user.role !== "admin") {
       return {
         success: false,
-        message:
-          error.response?.data?.message || "Admin Login Failed",
+        message: "Only admin can login here",
       };
     }
-  };
+
+    // Save in state
+    setToken(token);
+    setUser(user);
+
+    // Save in localStorage
+    localStorage.setItem("adminToken", token);
+    localStorage.setItem("adminUser", JSON.stringify(user));
+
+    return {
+      success: true,
+      user,
+    };
+
+  } catch (error) {
+    console.log(error.response?.data?.message);
+    return {
+      success: false,
+      message:
+      error.response?.data?.message  
+    };
+  }
+};
 
   const logoutUser = () => {
     setToken(null);

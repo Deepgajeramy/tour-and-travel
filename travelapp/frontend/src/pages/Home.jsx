@@ -21,7 +21,7 @@ function Home() {
     const [page, setPage] = useState(1)
     const [packages, setPackages] = useState([])
     const [blogs, setBlogs] = useState([])
-    // const [loading, setLoading] = useState(true)
+    const [loading, setLoading] = useState(true)
     const itemsPerPage = 4
 
     const fetchPackages = async () => {

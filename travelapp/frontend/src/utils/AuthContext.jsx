@@ -26,20 +26,20 @@ export const AuthProvider = ({ children }) => {
     //login function
     const login = async (email, password) => {
         try {
-            const res = await axios.post(`${API}/api/user/login`, { email, password });
+            const res = await API.post(`${API}/api/user/login`, { email, password });
             const { token, user } = res.data.data;
-
-            setToken(token);
-            setUser(user);
-            localStorage.setItem("token", token);
-            localStorage.setItem("user", JSON.stringify(user));
-
+            
             if (user?.role !== "user") {
                 return {
                     success: false,
                     message: "Only user can login here",
                 };
             }
+
+            setToken(token);
+            setUser(user);
+            localStorage.setItem("token", token);
+            localStorage.setItem("user", JSON.stringify(user));
 
             return { success: true };
 

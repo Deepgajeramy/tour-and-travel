@@ -34,7 +34,7 @@ const userSchema = new mongoose.Schema({
         type:Date
     }
 },   
-       { timstamps:true }
+       { timestamps: true }
 )
 
 userSchema.pre("save", async function(){

@@ -16,9 +16,13 @@ app.get("/" , (req,res) =>{
 
 app.use(cors({
   origin: [
-        "https://tour-and-travel-frontend.onrender.com","https://tour-and-travel-admin.onrender.com"
+        process.env.FRONTEND_URL,
+        process.env.ADMIN_URL,
+        "http://localhost:5173",
+        "http://localhost:5174",
+
     ],
-  credentials: true
+    credentials: true
 }));
 
 //route
