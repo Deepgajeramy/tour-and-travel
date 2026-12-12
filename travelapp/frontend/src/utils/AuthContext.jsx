@@ -26,7 +26,7 @@ export const AuthProvider = ({ children }) => {
     //login function
     const login = async (email, password) => {
         try {
-            const res = await API.post(`${API}/api/user/login`, { email, password });
+            const res = await axios.post(`${API}/api/user/login`, { email, password });
 
             const { token, user } = res.data.data;
             
@@ -45,11 +45,11 @@ export const AuthProvider = ({ children }) => {
             return { success: true };
 
         } catch (error) {
+            console.log(error.response?.data?.message);
             return {
                 success: false,                
-                message: error.response?.data?.message || "Login Failed"
+                message: error.response?.data?.message
             }
-            
         }
     }
 
