@@ -150,7 +150,7 @@ function PackageDetail() {
                                         {/* First Image */}
                                         {images?.length >= 1 && (
                                             <img
-                                                src={`${API}/uploads/${images[0]}`}
+                                                src={`${images[0]}`}
                                                 alt={name}
                                                 className={`${images?.length === 1 ? "h-full" : images?.length > 1 ? "h-70" : ""} rounded-2xl w-full object-cover bg-center`}
 
@@ -162,7 +162,7 @@ function PackageDetail() {
                                             {images.slice(1).map((img, index) => (
                                                 <img
                                                     key={index}
-                                                    src={`${API}/uploads/${img}`}
+                                                    src={`${img}`}
                                                     alt={name}
                                                     className="w-full h-50 object-cover rounded-3xl cursor-pointer hover:opacity-90 transition"
                                                 />

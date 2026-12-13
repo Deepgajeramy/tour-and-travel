@@ -154,7 +154,7 @@ function Home() {
                                     {paginatedPlace.map((item, i) => (
                                         <div key={item._id} className='rounded-2xl shadow-sm hover:shadow-xl group hover:-translate-y-0.5 duration-300 overflow-hidden flex flex-col'>
                                             <div className='relative w-full h-50 overflow-hidden rounded-t-2xl'>
-                                                <img src={`${API}/uploads/${item.images[0]}`} alt={item.name} className='w-full h-full object-cover bg-center group-hover:scale-102 duration-300' />
+                                                <img src={`${item.images[0]}`} alt={item.name} className='w-full h-full object-cover bg-center group-hover:scale-102 duration-300' />
                                                 <p className='text-white bg-amber-500 absolute left-0 rounded-ss-2xl top-0 px-6 py-1 text-xl'>₹ {item.priceperday}/day</p>
                                             </div>
                                             <div className='bg-white rounded-b-2xl p-5 flex flex-col justify-between'>
@@ -252,7 +252,7 @@ function Home() {
                                             <div className='relative group hover:transition-all hover:-translate-y-1 duration-100'>
                                                 <div className='rounded-2xl shadow-sm hover:shadow-xl group hover:-translate-y-0.5 duration-300'>
                                                     <div className='relative flex justify-center items-center h-60 overflow-hidden rounded-t-2xl'>
-                                                        <img src={`${API}/uploads/${item.images[0]}`} alt="" className='h-full w-full object-cover group-hover:scale-102 duration-300' />
+                                                        <img src={`${item.images[0]}`} alt="" className='h-full w-full object-cover group-hover:scale-102 duration-300' />
                                                     </div>
                                                     <div className='bg-white rounded-b-2xl p-5'>
                                                         <p className='font-bold text-xl max-[425px]:text-lg md:text-2xl group-hover:text-amber-500 truncate'>{item.name}</p>

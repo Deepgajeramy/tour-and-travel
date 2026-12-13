@@ -117,7 +117,7 @@ function Packagelist() {
                                         >
                                             <td className="p-2" data-label="Image">
                                                 <img
-                                                    src={`${API}/uploads/${item.images[0]}`}
+                                                    src={item.images[0]}
                                                     alt={item.name}
                                                     className="w-20 h-20 object-cover bg-center mx-auto rounded-2xl"
                                                 />
@@ -160,7 +160,7 @@ function Packagelist() {
                                 <div>
                                     {selectedPackage.images?.length >= 1 && (
                                         <img
-                                            src={`${API}/uploads/${selectedPackage.images[0]}`}
+                                            src={`${selectedPackage.images[0]}`}
                                             alt={selectedPackage.name}
                                             className="h-56 w-full rounded-2xl bg-center object-cover sm:h-72"
                                             onClick={() => setPreviewImage(selectedPackage.images[0])}
@@ -171,7 +171,7 @@ function Packagelist() {
                                         {selectedPackage.images.slice(1).map((img, index) => (
                                             <img
                                                 key={index}
-                                                src={`${API}/uploads/${img}`}
+                                                src={`${img}`}
                                                 alt=""
                                                 className="h-32 w-full cursor-pointer rounded-2xl object-cover transition hover:opacity-90 sm:h-40"
                                                 onClick={() => setPreviewImage(img)}

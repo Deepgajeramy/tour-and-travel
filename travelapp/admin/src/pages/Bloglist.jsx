@@ -145,7 +145,7 @@ function Bloglist() {
                                 <div>
                                     {selectedBlog.images?.length >= 1 && (
                                         <img
-                                            src={`${API}/uploads/${selectedBlog.images[0]}`}
+                                            src={`${selectedBlog.images[0]}`}
                                             alt={selectedBlog.name}
                                             className="h-56 w-full rounded-2xl bg-center object-cover sm:h-72"
                                         />
@@ -154,7 +154,7 @@ function Bloglist() {
                                         {selectedBlog.images.slice(1).map((img, index) => (
                                             <img
                                                 key={index}
-                                                src={`${API}/uploads/${img}`}
+                                                src={`${img}`}
                                                 alt=""
                                                 className="h-32 w-full cursor-pointer rounded-2xl object-cover transition hover:opacity-90 sm:h-40"
                                             />

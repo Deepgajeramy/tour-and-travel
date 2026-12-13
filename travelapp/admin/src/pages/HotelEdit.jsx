@@ -210,7 +210,7 @@ function HotelEdit() {
                             {/* First Image */}
                             {formData.oldImage?.length >= 1 && (
                                 <img
-                                    src={`${API}/uploads/${formData.oldImage[0]}`}
+                                    src={`${formData.oldImage[0]}`}
                                     alt={formData.name}
                                     className="rounded-md w-24 h-24 object-cover bg-center"
                                 />
@@ -223,7 +223,7 @@ function HotelEdit() {
 
                                     {/* Second Image */}
                                     <img
-                                        src={`${API}/uploads/${formData.oldImage[1]}`}
+                                        src={`${formData.oldImage[1]}`}
                                         alt={formData.name}
                                         className="w-24 h-24 rounded-md object-cover bg-center"
                                     />
@@ -231,7 +231,7 @@ function HotelEdit() {
                                     {/* Third Image */}
                                     {formData.oldImage?.length >= 3 && (
                                         <img
-                                            src={`${API}/uploads/${formData.oldImage[2]}`}
+                                            src={`${formData.oldImage[2]}`}
                                             alt={formData.name}
                                             className="w-24 h-24 rounded-md object-cover bg-center"
                                         />

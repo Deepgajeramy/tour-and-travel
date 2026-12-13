@@ -256,7 +256,7 @@ return (
                         {/* First Image */}
                         {formData.existingImage?.length >= 1 && (
                             <img
-                                src={`${API}/uploads/${formData.existingImage[0]}`}
+                                src={`${formData.existingImage[0]}`}
                                 alt={formData.name}
                                 className="rounded-md w-24 h-24 object-cover bg-center"
                             />
@@ -269,7 +269,7 @@ return (
 
                                 {/* Second Image */}
                                 <img
-                                    src={`${API}/uploads/${formData.existingImage[1]}`}
+                                    src={`${formData.existingImage[1]}`}
                                     alt={formData.name}
                                     className="w-24 h-24 rounded-md object-cover bg-center"
                                 />
@@ -277,7 +277,7 @@ return (
                                 {/* Third Image */}
                                 {formData.existingImage?.length >= 3 && (
                                     <img
-                                        src={`${API}/uploads/${formData.existingImage[2]}`}
+                                        src={`${formData.existingImage[2]}`}
                                         alt={formData.name}
                                         className="w-24 h-24 rounded-md object-cover bg-center"
                                     />

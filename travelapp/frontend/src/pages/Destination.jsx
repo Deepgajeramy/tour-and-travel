@@ -160,7 +160,7 @@ function Destination() {
                                     <div onClick={() => navigate(`/destination/${item._id}`)} key={item._id}>
                                         <div className='rounded-2xl shadow-sm hover:shadow-xl group hover:-translate-y-0.5 duration-300'>
                                             <div className='relative h-60 flex justify-center items-center overflow-hidden rounded-t-2xl'>
-                                                <img src={`${API}/uploads/${item.images[0]}`} alt="" className='h-full w-full object-cover group-hover:scale-102 duration-300' />
+                                                <img src={`${item.images[0]}`} alt="" className='h-full w-full object-cover group-hover:scale-102 duration-300' />
                                                 <p className='text-white bg-amber-500 absolute left-0 rounded-ss-2xl font-bold rounded-br-2xl top-0 px-6 py-1 text-xl'>₹ {item.priceperday}/day</p>
                                             </div>
                                             <div className='bg-white rounded-b-2xl p-5 '>

@@ -150,7 +150,7 @@ function Hotelist() {
                                 <div>
                                     {selectedHotel.images?.length >= 1 && (
                                         <img
-                                            src={`${API}/uploads/${selectedHotel.images[0]}`}
+                                            src={`${selectedHotel.images[0]}`}
                                             alt={selectedHotel.name}
                                             className="h-56 w-full rounded-2xl bg-center object-cover sm:h-72"
                                         />
@@ -159,7 +159,7 @@ function Hotelist() {
                                         {selectedHotel.images.slice(1).map((img, index) => (
                                             <img
                                                 key={index}
-                                                src={`${API}/uploads/${img}`}
+                                                src={`${img}`}
                                                 alt=""
                                                 className="h-32 w-full cursor-pointer rounded-2xl object-cover transition hover:opacity-90 sm:h-40"
                                             />
