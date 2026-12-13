@@ -117,7 +117,7 @@ export const contact =[
     {
         logo:<FaPhoneAlt/>,
         title:"Contact",
-        des:"+91 8347554792"
+        des:"+91 8347554791"
     },
     {
         logo:<MdEmail/>,
