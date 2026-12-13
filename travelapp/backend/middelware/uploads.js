@@ -1,11 +1,9 @@
-
 const multer = require("multer");
-const { storage } = require("../config/cloudinary");
 
 const upload = multer({
-  storage: storage,
+  storage: multer.memoryStorage(),
   limits: {
-    fileSize: 5 * 1024 * 1024, // 5 MB
+    fileSize: 5 * 1024 * 1024,
   },
 });
 
