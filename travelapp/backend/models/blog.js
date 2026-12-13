@@ -23,7 +23,7 @@ const blogSchema = new mongoose.Schema({
     ],      
 }, 
 {
-        timstamps:true,
+        timestamps:true,
 })
 
 module.exports = mongoose.model("Blog", blogSchema);

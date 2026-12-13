@@ -1,4 +1,5 @@
 const Blog = require('../models/blog');
+const { uploadToCloudinary } = require("../config/cloudinary");
 
 //create blog
 exports.createBlog = async (req,res)=>{
@@ -11,7 +12,13 @@ exports.createBlog = async (req,res)=>{
             });
         }
 
-        const images = req.files.map((file) => file.path);
+        // Upload images to Cloudinary
+        const uploadedImages = await Promise.all(
+            req.files.map(async (file) => {
+            const result = await uploadToCloudinary(file.buffer);
+            return result.secure_url;
+        })
+        );
 
         date === Number(date);
 
@@ -19,7 +26,7 @@ exports.createBlog = async (req,res)=>{
             name,
             description,
             date,
-            images,
+            images:uploadedImages,
         })
 
         await blog.save();
@@ -94,11 +101,16 @@ exports.updateBlog = async (req,res)=>{
             date,
         }
 
-        if (req.files && req.files.length > 0 ) {
-            updateBlog.images = req.files.map((file) => file.path);
-        }
+        if (req.files && req.files.length > 0) {
+            const uploadedImages = await Promise.all(
+            req.files.map(async (file) => {
+                const result = await uploadToCloudinary(file.buffer);
+                return result.secure_url;
+            })
+        );
 
-
+        updateBlog.images = uploadedImages; 
+    }
         const blog = await Blog.findByIdAndUpdate(id, updateBlog, {
             new: true,
             runValidators: true

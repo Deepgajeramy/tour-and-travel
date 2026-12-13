@@ -1,4 +1,5 @@
 const Package = require('../models/package');
+const { uploadToCloudinary } = require("../config/cloudinary");
 
 //create package
 exports.createPackage = async (req, res) => {
@@ -17,13 +18,13 @@ exports.createPackage = async (req, res) => {
             location
         } = req.body;
 
-        if (!req.files || req.files.length ===0){
-            return res.status(400).json({
-                message: "At least one image is required"
-            });
-        }
-
-        const images = req.files.map((file) => file.path);
+        // Upload images to Cloudinary
+        const uploadedImages = await Promise.all(
+            req.files.map(async (file) => {
+            const result = await uploadToCloudinary(file.buffer);
+            return result.secure_url;
+        })
+        )
 
         const newPackage = new Package({
             name,
@@ -37,7 +38,7 @@ exports.createPackage = async (req, res) => {
             location,
             maxGroupSize,
             environment,
-            images,
+            images:uploadedImages,
         });
 
         await newPackage.save();
@@ -136,9 +137,16 @@ exports.updatePackage = async (req, res) => {
             environment,
         };
 
-        if (req.files && req.files.length > 0 ) {
-            updateData.images = req.files.map((file) => file.path);
-        }
+        if (req.files && req.files.length > 0) {
+            const uploadedImages = await Promise.all(
+            req.files.map(async (file) => {
+                const result = await uploadToCloudinary(file.buffer);
+                return result.secure_url;
+            })
+        );
+
+        updateData.images = uploadedImages; 
+    }
 
         const updatedPackage = await Package.findByIdAndUpdate(
             id,

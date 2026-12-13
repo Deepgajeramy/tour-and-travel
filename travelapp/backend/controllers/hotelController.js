@@ -1,4 +1,5 @@
 const Hotel = require('../models/hotel');
+const { uploadToCloudinary } = require("../config/cloudinary");
 
 //create hotel
 exports.createHotel = async (req,res)=>{
@@ -11,7 +12,13 @@ exports.createHotel = async (req,res)=>{
             })
         }
 
-        const images = req.files.map((file) => file.path);
+        // Upload images to Cloudinary
+    const uploadedImages = await Promise.all(
+      req.files.map(async (file) => {
+        const result = await uploadToCloudinary(file.buffer);
+        return result.secure_url;
+      })
+    );
 
         priceperday === Number(priceperday);
         building === Number(building);
@@ -25,7 +32,7 @@ exports.createHotel = async (req,res)=>{
             building,
             environment,
             note,
-            images,
+            images : uploadedImages,
         })
 
         await hotel.save();
@@ -106,10 +113,16 @@ exports.updateHotel = async (req,res)=>{
             environment,
         }
 
-        if (req.files && req.files.length > 0 ) {
-            updateHotel.images = req.files.map((file) => file.path);
+        if (req.files && req.files.length > 0) {
+            const uploadedImages = await Promise.all(
+            req.files.map(async (file) => {
+                const result = await uploadToCloudinary(file.buffer);
+                return result.secure_url;
+            })
+        );
 
-        }
+      updateHotel.images = uploadedImages;
+    }
 
         const hotel = await Hotel.findByIdAndUpdate(id, updateHotel, {
             new: true,

@@ -34,14 +34,14 @@ const hotelSchema = new mongoose.Schema({
         type:String,
         required:true,
     },
-    images:[
-        {
-            type:String,
-            required:true,
-        }
-    ] 
+    images: [
+  {
+        type: String,
+        required: true,
+  },
+]
 }, {
-        timstamps:true
+        timestamps:true
 })
 
 module.exports = mongoose.model("Hotel", hotelSchema);
