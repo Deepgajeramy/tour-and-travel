@@ -11,7 +11,7 @@ exports.createHotel = async (req,res)=>{
             })
         }
 
-        const images = req.files.map((file)=>file.filename);
+        const images = req.files.map((file) => file.path);
 
         priceperday === Number(priceperday);
         building === Number(building);
@@ -107,7 +107,8 @@ exports.updateHotel = async (req,res)=>{
         }
 
         if (req.files && req.files.length > 0 ) {
-            updateHotel.images = req.files.map((file)=>file.filename);
+            updateHotel.images = req.files.map((file) => file.path);
+
         }
 
         const hotel = await Hotel.findByIdAndUpdate(id, updateHotel, {

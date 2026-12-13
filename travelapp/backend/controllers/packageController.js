@@ -23,7 +23,7 @@ exports.createPackage = async (req, res) => {
             });
         }
 
-        const images = req.files.map((file)=>file.filename);
+        const images = req.files.map((file) => file.path);
 
         const newPackage = new Package({
             name,
@@ -137,7 +137,7 @@ exports.updatePackage = async (req, res) => {
         };
 
         if (req.files && req.files.length > 0 ) {
-            updateData.images = req.files.map((files)=> files.filename);
+            updateData.images = req.files.map((file) => file.path);
         }
 
         const updatedPackage = await Package.findByIdAndUpdate(

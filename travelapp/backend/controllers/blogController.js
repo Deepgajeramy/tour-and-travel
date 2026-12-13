@@ -11,7 +11,7 @@ exports.createBlog = async (req,res)=>{
             });
         }
 
-        const images = req.files.map((file)=>file.filename);
+        const images = req.files.map((file) => file.path);
 
         date === Number(date);
 
@@ -95,8 +95,9 @@ exports.updateBlog = async (req,res)=>{
         }
 
         if (req.files && req.files.length > 0 ) {
-            updateBlog.images = req.files.map((files)=> files.filename);
+            updateBlog.images = req.files.map((file) => file.path);
         }
+
 
         const blog = await Blog.findByIdAndUpdate(id, updateBlog, {
             new: true,
