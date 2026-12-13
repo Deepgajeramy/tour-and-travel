@@ -110,7 +110,7 @@ function Bloglist() {
                                             className="text-center border-b border-dashed border-gray-300"
                                         >
                                             <td className='p-2' data-label="Image">
-                                                <img src={`${API}/uploads/${item.images[0]}`} alt={item.name}
+                                                <img src={`${item.images[0]}`} alt={item.name}
                                                     className="w-20 h-20 object-cover mx-auto rounded-2xl" />
                                             </td>
                                             <td className='p-2 truncate max-w-40' data-label="Blog Name">{item.name}</td>
