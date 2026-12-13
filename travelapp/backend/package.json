@@ -21,6 +21,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.6.2",
     "multer": "^2.5.0",
+    "multer-storage-cloudinary": "^4.0.0",
     "nodemailer": "^10.6.6"
   }
 }
