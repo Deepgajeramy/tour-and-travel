@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import Stack from '@mui/material/Stack'
 import Pagination from '@mui/material/Pagination'
 import natural from '../assets/images/natural.avif'
 import river from '../assets/images/river.jpg'
@@ -14,6 +13,8 @@ import { BiSearch } from 'react-icons/bi'
 import { useSnackbar } from 'notistack';
 import Quote from './Quote'
 import CircularProgress from '@mui/material/CircularProgress'
+import Stack from '@mui/material/Stack';
+
 
 function Destination() {
     const { enqueueSnackbar } = useSnackbar();
@@ -79,6 +80,7 @@ function Destination() {
 
     if (loading) return 
     <p className='text-center mt-50'>
+        <Stack>
         <CircularProgress
             enableTrackSlot
             variant="determinate"
@@ -87,6 +89,7 @@ function Destination() {
             aria-label="Upload photos"
             className='text-amber-500'
         />
+        </Stack>
     </p>
 
     return (
