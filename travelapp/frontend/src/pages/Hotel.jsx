@@ -11,6 +11,7 @@ import NoListings from './NoListings'
 import { useSnackbar } from 'notistack';
 import { BiSearch } from 'react-icons/bi'
 import Quote from './Quote'
+import CircularProgress from '@mui/material/CircularProgress'
 
 function Hotel() {
     const navigate = useNavigate();
@@ -18,7 +19,7 @@ function Hotel() {
     const [data, setData] = useState([]);
     const [page, setPage] = useState(1);
     const itemsPerPage = 6;
-    // const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(true);
 
     //search handle state
     const [hotels, setHotels] = useState(null);
@@ -45,6 +46,8 @@ function Hotel() {
             enqueueSnackbar('server error', { variant: 'error' })
             console.error("failed to fech hotel", error?.message);
 
+        }finally{
+            setLoading(false)
         }
     }
 
@@ -71,7 +74,17 @@ function Hotel() {
         }
     };
 
-    // if (loading) return <p className='mt-15 text-center'>Loading.......</p>
+    if (loading) return 
+        <p className='text-center mt-50'>
+            <CircularProgress
+                enableTrackSlot
+                variant="determinate"
+                color="secondary"
+                value={progress}
+                aria-label="Upload photos"
+                className='text-amber-500'
+            />
+        </p>
 
     return (
         <div className='select-none'>

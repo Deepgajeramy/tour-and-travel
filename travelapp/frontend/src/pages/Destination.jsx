@@ -13,11 +13,12 @@ import { GiCharacter } from "react-icons/gi";
 import { BiSearch } from 'react-icons/bi'
 import { useSnackbar } from 'notistack';
 import Quote from './Quote'
+import CircularProgress from '@mui/material/CircularProgress'
 
 function Destination() {
     const { enqueueSnackbar } = useSnackbar();
     const navigate = useNavigate();
-    // const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(true);
     const [data, setData] = useState([]);
     const [page, setPage] = useState(1);
     const itemsPerPage = 6;
@@ -48,7 +49,7 @@ function Destination() {
             console.error("error fech destination", error.message);
 
         } finally {
-            // setLoading(false)
+            setLoading(false)
         }
     }
 
@@ -76,7 +77,17 @@ function Destination() {
         }
     };
 
-    // if (loading) return <p className='text-center mt-15'>Loading......</p>
+    if (loading) return 
+    <p className='text-center mt-50'>
+        <CircularProgress
+            enableTrackSlot
+            variant="determinate"
+            color="secondary"
+            value={progress}
+            aria-label="Upload photos"
+            className='text-amber-500'
+        />
+    </p>
 
     return (
         <div className='select-none'>

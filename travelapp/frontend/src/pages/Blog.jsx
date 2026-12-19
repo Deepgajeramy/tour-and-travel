@@ -8,12 +8,13 @@ import { useNavigate } from 'react-router-dom'
 import NoListings from './NoListings'
 import { useSnackbar } from 'notistack';
 import Quote from './Quote'
+import CircularProgress from '@mui/material/CircularProgress'
 
 function Blog() {
     const { enqueueSnackbar } = useSnackbar();
     const navigate = useNavigate();
     const [data, setData] = useState([]);
-    // const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(1);
 
     const itemsPerPage = 6;
@@ -34,14 +35,24 @@ function Blog() {
             console.error("failed to fech hotel", error?.message);
 
         } finally {
-            // setLoading(false);
+            setLoading(false);
         }
     }
     useEffect(() => {
         fetch();
     }, [])
 
-    // if (loading) return <p className='text-center mt-15'>Loading.......</p>
+    if (loading) return 
+    <p className='text-center mt-50'>
+        <CircularProgress
+            enableTrackSlot
+            variant="determinate"
+            color="secondary"
+            value={progress}
+            aria-label="Upload photos"
+            className='text-amber-500'
+        />
+    </p>
 
     return (
         <div>
