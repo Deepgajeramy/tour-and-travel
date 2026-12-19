@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import Stack from "@mui/material/Stack";
 import Pagination from "@mui/material/Pagination";
 import natural from "../assets/images/natural.avif";
 import axios from "axios";
@@ -24,20 +23,6 @@ function Blog() {
     page * itemsPerPage,
   );
 
-  const [progress, setProgress] = React.useState(0);
-
-  React.useEffect(() => {
-    const timer = setInterval(() => {
-      setProgress((prevProgress) =>
-        prevProgress >= 100 ? 0 : prevProgress + 10,
-      );
-    }, 800);
-
-    return () => {
-      clearInterval(timer);
-    };
-  }, []);
-
   const handlePageChange = (_event, value) => {
     setPage(value);
   };
@@ -56,20 +41,6 @@ function Blog() {
   useEffect(() => {
     fetch();
   }, []);
-
-  if (loading) return;
-  <p className="text-center mt-50">
-    <Stack>
-      <CircularProgress
-        enableTrackSlot
-        variant="determinate"
-        color="secondary"
-        value={progress}
-        aria-label="Upload photos"
-        className="text-amber-500"
-      />
-    </Stack>
-  </p>;
 
   return (
     <div>
@@ -97,7 +68,15 @@ function Blog() {
               Recent Post
             </p>
           </div>
-          {data.length === 0 ? (
+          {loading ? (
+            <div
+              className="mt-10 min-h-[500px] flex items-center justify-center"
+              role="status"
+              aria-label="Loading blogs"
+            >
+              <LuLoaderPinwheel className="text-amber-500 text-[60px] animate-spin" />
+            </div>
+          ) : data.length === 0 ? (
             <NoListings
               title="No Blog Found"
               description="We could not find any blog posts right now. Please check again later or explore other pages."
