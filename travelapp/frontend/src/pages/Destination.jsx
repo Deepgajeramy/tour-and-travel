@@ -15,7 +15,6 @@ import Quote from './Quote'
 import CircularProgress from '@mui/material/CircularProgress'
 import Stack from '@mui/material/Stack';
 
-
 function Destination() {
     const { enqueueSnackbar } = useSnackbar();
     const navigate = useNavigate();
@@ -34,6 +33,19 @@ function Destination() {
     const displayData = packages !== null ? packages : data;
     const pageCount = Math.ceil(displayData.length / itemsPerPage);
     const paginatedData = displayData.slice((page - 1) * itemsPerPage, page * itemsPerPage);
+
+    const [progress, setProgress] = React.useState(0);
+
+    React.useEffect(() => {
+    const timer = setInterval(() => {
+      setProgress((prevProgress) => (prevProgress >= 100 ? 0 : prevProgress + 10));
+    }, 800);
+
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
 
     const handlePageChange = (_event, value) => {
         setPage(value);
