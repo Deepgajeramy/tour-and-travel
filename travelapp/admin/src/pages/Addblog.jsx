@@ -56,10 +56,9 @@ function Addblog() {
       });
 
       enqueueSnackbar("Blog created successfully", { variant: 'success' });
-      console.log(res.data);
       navigate("/bloglist");
+      
     } catch (error) {
-      console.log(error.response?.data);
       enqueueSnackbar(
         error.response?.data?.message ||
         error.response?.data?.error ||

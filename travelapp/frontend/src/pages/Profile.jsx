@@ -32,7 +32,7 @@ function Profile() {
             const res = await axios.get(`${API}/api/booking/mybookings`, authHeader);
             setBookingDetail(res.data.data);
         } catch (error) {
-            alert("Error Fetching Data");
+            enqueueSnackbar('server error: ' + (error.response?.data?.message || error.message), { variant: 'error' });
         } finally {
             setLoading(false);
         }
@@ -61,7 +61,6 @@ function Profile() {
                 });
             } catch (error) {
                 enqueueSnackbar('Failed to fetch profile details',{varient:'error'});
-                console.error(error.message || error?.response?.data?.message);
             } finally {
                 setLoading(false);
             }

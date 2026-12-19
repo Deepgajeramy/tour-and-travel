@@ -42,12 +42,10 @@ function AddHotel() {
                     "content-type": "multipart/form-data",
                 }
             });
-            console.log(res.data);
             enqueueSnackbar("Hotel Created Successfully", { variant: 'success' });
             navigate("/hotellist")
 
         } catch (error) {
-            console.log(error.response?.data);
             enqueueSnackbar(
                 error.response?.data?.error ||
                 error.response?.data?.message ||

@@ -10,7 +10,6 @@ import NoListings from "./NoListings";
 import { useSnackbar } from "notistack";
 import { BiSearch } from "react-icons/bi";
 import Quote from "./Quote";
-import CircularProgress from "@mui/material/CircularProgress";
 
 function Hotel() {
   const navigate = useNavigate();
@@ -44,7 +43,6 @@ function Hotel() {
       setData(res.data.data);
     } catch (error) {
       enqueueSnackbar("server error", { variant: "error" });
-      console.error("failed to fech hotel", error?.message);
     } finally {
       setLoading(false);
     }
@@ -68,8 +66,8 @@ function Hotel() {
       const result = res.data.data || res.data;
       setHotels(result);
       setPage(1);
-    } catch (err) {
-      console.log(err);
+    } catch (error) {
+      enqueueSnackbar('Error fetch hotel: ' + (error.response?.data?.message || error.message), { variant: 'error' });
     }
   };
 

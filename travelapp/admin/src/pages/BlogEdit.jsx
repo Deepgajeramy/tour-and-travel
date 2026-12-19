@@ -78,7 +78,6 @@ function BlogEdit() {
 
         } catch (error) {
             enqueueSnackbar('Error updating blog: ' + (error.response?.data?.message || error.message), { variant: 'error' });
-            console.error('blog update error:', error);
         }
     }
 

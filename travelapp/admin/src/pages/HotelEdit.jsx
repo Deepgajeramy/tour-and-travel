@@ -94,7 +94,6 @@ function HotelEdit() {
 
         } catch (error) {
             enqueueSnackbar('Error updating hotel: ' + (error.response?.data?.message || error.message), { variant: 'error' });
-            console.error('hotel update error:', error);
         }
     }
 

@@ -63,7 +63,6 @@ function InquiryEdit() {
 
         } catch (error) {
             enqueueSnackbar('Error updating inquiry: ' + (error.response?.data?.message || error.message), { variant: 'error' });
-            console.error('Inquiry update error:', error);
         }
     }
 

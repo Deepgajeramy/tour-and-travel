@@ -84,7 +84,6 @@ function PackageDetail() {
                 error.message ||
                 "Something went wrong";
             enqueueSnackbar(message, { variant: 'error' })
-            console.error(message);
         } finally {
             setPaymentLoading(false);
         }

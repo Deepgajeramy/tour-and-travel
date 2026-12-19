@@ -1,17 +1,12 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { API } from '../utils/api'
-import { HiOutlineEye } from "react-icons/hi2";
-import { TbEdit } from "react-icons/tb";
-import { AiOutlineDelete } from "react-icons/ai";
 import { useData } from '../context/DataContext';
-import { IoCloseSharp } from "react-icons/io5";
-import { IoMdCheckmark } from "react-icons/io";
-import { RxCross1 } from "react-icons/rx";
-import { FaCalendar, FaCalendarAlt } from 'react-icons/fa';
+import { FaCalendarAlt } from 'react-icons/fa';
 import { useSnackbar } from 'notistack';
 import EmptyStateCard from '../component/EmptyStateCard';
+import { LuLoaderPinwheel } from "react-icons/lu";
 
 function BookingList() {
     const { showModel, handleClose, handleOpen } = useData();
@@ -54,8 +49,8 @@ function BookingList() {
 
             const result = res.data.data || res.data;
             setBooking(result);
-        } catch (err) {
-            console.log(err);
+        } catch (error) {
+            enqueueSnackbar('Error fatch booking: ' + (error.response?.data?.message || error.message), { variant: 'error' });
         }
     };
 
@@ -90,7 +85,9 @@ function BookingList() {
     const displayData = booking !== null ? booking : data;
 
 
-    if (loading) return <p className="text-center mt-10">Loading...</p>;
+    if (loading) return
+            <LuLoaderPinwheel className="text-amber-500 text-[60px] animate-spin" />
+;
     if (data.length === 0)
         return (
             <EmptyStateCard

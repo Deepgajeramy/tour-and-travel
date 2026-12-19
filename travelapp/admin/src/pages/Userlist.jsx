@@ -9,6 +9,8 @@ import axios from 'axios'
 import { useEffect } from 'react';
 import { useSnackbar } from 'notistack';
 import EmptyStateCard from '../component/EmptyStateCard';
+import { LuLoaderPinwheel } from "react-icons/lu";
+
 
 function Userlist() {
     const [userDetail, setUserDetail] = useState([]);
@@ -31,9 +33,8 @@ function Userlist() {
             const resUser = await axios.get(`${API}/api/user/all`, userAuth);
             setUserDetail(resUser.data.data);
         } catch (error) {
-            console.log("Status:", error.response?.status);
-            console.log("Backend Error:", error.response?.data);
-
+            enqueueSnackbar('Error create user: ' + (error.response?.data?.message || error.message), { variant: 'error' });
+        
         } finally {
             setLoading(false);
         }
@@ -53,14 +54,16 @@ function Userlist() {
 
             const result = res.data.data || res.data;
             setUser(result);
-        } catch (err) {
-            console.log(err);
+        } catch (error) {
+            enqueueSnackbar('Error fetch user: ' + (error.response?.data?.message || error.message), { variant: 'error' });
         }
     };
 
     const displayData = user !== null ? user : userDetail;
 
-    if (loading) return <p className="text-center mt-10">Loading...</p>;
+    if (loading) return 
+        <LuLoaderPinwheel className="text-amber-500 text-[60px] animate-spin" />
+;
     if (userDetail.length === 0)
         return (
             <EmptyStateCard

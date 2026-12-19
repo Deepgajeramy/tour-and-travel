@@ -1,13 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { MdOutlineContacts } from "react-icons/md";
-import { FaRegBuilding } from "react-icons/fa";
-import { RxActivityLog } from "react-icons/rx";
-import { CiViewTable } from "react-icons/ci";
 import { useSnackbar } from 'notistack';
 import { API } from '../utils/api'
 import axios from 'axios';
-import { FaUserAlt } from "react-icons/fa";
-import { FaCalendar } from "react-icons/fa";
 
 function Dashboard() {
   const { enqueueSnackbar } = useSnackbar();
@@ -29,16 +23,11 @@ function Dashboard() {
 
     } catch (err) {
       enqueueSnackbar("error fetch data", { variant: 'error' })
-      console.error('Error fetching admin statistics', err?.message);
-      // } finally {
-      //   setLoading(false);
-      //   setIsRefreshing(false);
     }
   };
   useEffect(() => {
     fetchMetrics();
   }, [])
-  console.log(metrics);
 
   const totalRevenue = metrics?.totalRevenue || 0;
   const totalUsers = metrics?.totalUsers || 0;

@@ -60,12 +60,10 @@ function AddPackage() {
         }
       });
 
-      console.log(res.data);
       enqueueSnackbar("Package Created Successfully", { variant: 'success' });
 
       navigate("/packagelist");
     } catch (error) {
-      console.log(error.response?.data?.message);
 
       enqueueSnackbar(
         error.response?.data?.error ||

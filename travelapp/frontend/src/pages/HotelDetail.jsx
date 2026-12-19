@@ -37,8 +37,6 @@ function HotelDetail() {
             })
         }
     }, [user])
-    console.log(hotel);
-
 
     let fetch = async () => {
         try {
@@ -87,7 +85,6 @@ function HotelDetail() {
                 error.message ||
                 "Something went wrong";
             enqueueSnackbar(message, { variant: 'error' });
-            console.error(message);
         } finally {
             setPaymentLoading(false);
         }

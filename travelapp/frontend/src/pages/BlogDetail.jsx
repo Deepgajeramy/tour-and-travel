@@ -19,7 +19,7 @@ function BlogDetail() {
             setData(res.data.data);
 
         } catch (error) {
-            alert("Error Feching Data");
+            enqueueSnackbar('Error fetching blog: ' + (error.response?.data?.message || error.message), { variant: 'error' });
 
         } finally {
             setLoading(false);
@@ -28,12 +28,12 @@ function BlogDetail() {
     useEffect(() => {
         fetch();
     }, [id])
+    
 
     if (loading) return <p className='text-center mt-10'>loading amazing article...</p>
     if (data.length < 0) {
         return <p className='text-center mt-10'>No data found</p>
     }
-
     const { images } = data;
     const date = new Date(data.date || data.createdAt);
     const formattedDate = date.toLocaleDateString('default', {
@@ -43,7 +43,7 @@ function BlogDetail() {
     });
     return (
         <>
-            <div className='relative flex justify-center items-center bg-cover bg-center h-100 select-none' style={{ backgroundImage: `url(${API}/uploads/${data.images[0]})` }}>
+            <div className='relative flex justify-center items-center bg-cover bg-center h-100 select-none' style={{ backgroundImage: `url(${data.images[0]})` }}>
                 {/* <img src={`${API}/uploads/${data.image}`} alt={data.name} className='abdolute top-0 bottom-0 left-0 right-0 border'/> */}
                 <div className='absolute bg-black/50 h-full w-12/12 top-0 left-1/2 -translate-x-1/2'></div>
                 <div className='flex flex-col justify-end items-center w-full h-full py-10 absolute'>

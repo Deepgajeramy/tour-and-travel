@@ -9,6 +9,7 @@ import { useData } from '../context/DataContext';
 import { IoCloseSharp } from "react-icons/io5";
 import { useSnackbar } from 'notistack';
 import EmptyStateCard from '../component/EmptyStateCard';
+import { LuLoaderPinwheel } from "react-icons/lu";
 
 function Bloglist() {
     const { showModel, handleClose, handleOpen } = useData();
@@ -46,14 +47,17 @@ function Bloglist() {
 
             const result = res.data.data || res.data;
             setBlog(result);
-        } catch (err) {
-            console.log(err);
+        } catch (error) {
+            enqueueSnackbar('Error fatch blog: ' + (error.response?.data?.message || error.message), { variant: 'error' });
+
         }
     };
 
     const displayData = blog !== null ? blog : data;
 
-    if (loading) return <p className="text-center mt-10">Loading......</p>
+    if (loading) return 
+        <LuLoaderPinwheel className="text-amber-500 text-[60px] animate-spin" />
+;
     if (data.length === 0)
         return (
             <EmptyStateCard

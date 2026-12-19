@@ -31,7 +31,6 @@ function Contact() {
             enqueueSnackbar('Inquiry has submited!!', { variant: 'success' } )
             setForm({ name: '', email: '', subject: '', message: '' })
         } catch (err) {
-            console.error(err)
             enqueueSnackbar('server error', { variant: 'error' })
         }
     }

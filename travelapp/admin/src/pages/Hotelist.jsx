@@ -9,6 +9,7 @@ import { useData } from '../context/DataContext';
 import { IoCloseSharp } from "react-icons/io5";
 import { useSnackbar } from 'notistack';
 import EmptyStateCard from '../component/EmptyStateCard';
+import { LuLoaderPinwheel } from "react-icons/lu";
 
 function Hotelist() {
     const { showModel, handleClose, handleOpen } = useData();
@@ -46,14 +47,16 @@ function Hotelist() {
 
             const result = res.data.data || res.data;
             setHotels(result);
-        } catch (err) {
-            console.log(err);
+        } catch (error) {
+            enqueueSnackbar('Error fatch hotel: ' + (error.response?.data?.message || error.message), { variant: 'error' });
         }
     };
 
     const displayData = hotels !== null ? hotels : data;
 
-    if (loading) return <p className="text-center mt-10">Loading...</p>;
+    if (loading) return 
+        <LuLoaderPinwheel className="text-amber-500 text-[60px] animate-spin" />
+    ;
     if (data.length === 0)
         return (
             <EmptyStateCard

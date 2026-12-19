@@ -19,7 +19,6 @@ function Home() {
     const [page, setPage] = useState(1)
     const [packages, setPackages] = useState([])
     const [blogs, setBlogs] = useState([])
-    const [loading, setLoading] = useState(true)
     const itemsPerPage = 4
 
     const fetchPackages = async () => {
@@ -27,10 +26,8 @@ function Home() {
             const res = await axios.get(`${API}/api/package/all`)
             setPackages(res.data.data || [])
         } catch (error) {
-            console.error('Package fetch error', error)
-        } finally {
-            // setLoading(false)
-        }
+            enqueueSnackbar('server not responding: ' + (error.response?.data?.message || error.message), { variant: 'error' });
+        } 
     }
 
     useEffect(() => {
@@ -43,8 +40,7 @@ function Home() {
             setBlogs(res.data.data);
 
         } catch (error) {
-            console.error("failed to fech hotel", error?.message);
-
+            enqueueSnackbar('server not responding: ' + (error.response?.data?.message || error.message), { variant: 'error' });
 
         } finally {
             setLoading(false);
@@ -61,7 +57,6 @@ function Home() {
     const paginatedBlogs = blogs.slice((page - 1) * itemsPerPage, page * itemsPerPage)
 
 
-    // if (loading) return <p className='text-center mt-15'>Loading...</p>
 
     return (
         <div>

@@ -12,8 +12,6 @@ import { GiCharacter } from "react-icons/gi";
 import { BiSearch } from "react-icons/bi";
 import { useSnackbar } from "notistack";
 import Quote from "./Quote";
-import CircularProgress from "@mui/material/CircularProgress";
-import { MdFrontLoader } from "react-icons/md";
 import { LuLoaderPinwheel } from "react-icons/lu";
 
 function Destination() {
@@ -49,7 +47,6 @@ function Destination() {
       setPackages(null);
     } catch (error) {
       enqueueSnackbar("server error", { variant: "error" });
-      console.error("error fech destination", error.message);
     } finally {
       setLoading(false);
     }
@@ -74,7 +71,6 @@ function Destination() {
       setPackages(result);
       setPage(1);
     } catch (err) {
-      console.log(err);
       enqueueSnackbar("Search failed", { variant: "error" });
     }
   };

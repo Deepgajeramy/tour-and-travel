@@ -7,7 +7,6 @@ import { useNavigate } from "react-router-dom";
 import NoListings from "./NoListings";
 import { useSnackbar } from "notistack";
 import Quote from "./Quote";
-import CircularProgress from "@mui/material/CircularProgress";
 
 function Blog() {
   const { enqueueSnackbar } = useSnackbar();
@@ -33,7 +32,6 @@ function Blog() {
       setData(res.data.data);
     } catch (error) {
       enqueueSnackbar("server error", { variant: "error" });
-      console.error("failed to fech hotel", error?.message);
     } finally {
       setLoading(false);
     }
