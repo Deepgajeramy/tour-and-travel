@@ -239,7 +239,7 @@ function HotelDetail() {
                                     </form>
                                 </div>
                             ) : (
-                                <div className='bg-white rounded-2xl h-auto w-full min-w-0 pb-6'>
+                                <div className='bg-white rounded-2xl h-100 w-full min-w-0 pb-6'>
                                     <div className='bg-amber-500 flex justify-between items-center rounded-t-2xl p-4'>
                                         <p className='font-bold text-white'>TOTAL DAY RATE</p>
                                         <p className='font-bold text-white text-3xl max-[425px]:text-2xl md:text-5xl'>₹ {hotel.priceperday}<span className='text-sm text-gray-50'>/day</span></p>

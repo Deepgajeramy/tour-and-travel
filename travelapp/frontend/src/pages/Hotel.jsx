@@ -10,6 +10,7 @@ import NoListings from "./NoListings";
 import { useSnackbar } from "notistack";
 import { BiSearch } from "react-icons/bi";
 import Quote from "./Quote";
+import { LuLoaderPinwheel } from "react-icons/lu";
 
 function Hotel() {
   const navigate = useNavigate();

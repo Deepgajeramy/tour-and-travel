@@ -42,8 +42,6 @@ function Home() {
         } catch (error) {
             enqueueSnackbar('server not responding: ' + (error.response?.data?.message || error.message), { variant: 'error' });
 
-        } finally {
-            setLoading(false);
         }
     }
     useEffect(() => {
